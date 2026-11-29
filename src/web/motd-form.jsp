@@ -102,22 +102,26 @@ errorPage="error.jsp"%>
 
             <table cellpadding="3" cellspacing="0" border="0" width="100%">
                 <tr>
-                    <td width="5%" valign="top"><fmt:message key="motd.subject" />:&nbsp;*</td>
-                    <td width="95%"><input type="text" name="motdSubject" value="<c:out value="${motdSubject}"/>"></td>
+                    <td width="5%" valign="top">
+                        <label for="motdSubject"><fmt:message key="motd.subject" />:&nbsp;<b>*</b></label>
+                    </td>
+                    <td width="95%">
+                        <input id="motdSubject" type="text" name="motdSubject" required value="<c:out value="${motdSubject}"/>">
+                    </td>
                 </tr>
                 <tr>
-                    <td width="5%" valign="top"><fmt:message key="motd.message" />:&nbsp;*</td>
-                    <td width="95%"><textarea cols="45" rows="5" name="motdMessage"><c:out value="${motdMessage}"/></textarea></td>
+                    <td width="5%" valign="top">
+                        <label for="motdMessage"><fmt:message key="motd.message" />:&nbsp;<b>*</b></label>
+                    </td>
+                    <td width="95%">
+                        <textarea id="motdMessage" cols="45" rows="5" name="motdMessage" required><c:out value="${motdMessage}"/></textarea>
+                    </td>
                 </tr>
                 <tr>
                     <td colspan="2" style="padding-top: 10px"><input type="submit" value="<fmt:message key="motd.button.save" />"/></td>
                 </tr>
             </table>
         </admin:contentBox>
-
-        <span class="jive-description">
-            * <fmt:message key="motd.required" />
-        </span>
 
         <input type="hidden" name="csrf" value="${csrf}">
     </form>
