@@ -106,6 +106,7 @@ public class MotDPlugin implements Plugin {
             final Message message = new Message();
             message.setTo(session.getAddress());
             message.setFrom(serverAddress);
+            message.setType(Message.Type.headline);
             message.setSubject(getSubject());
             message.setBody(getMessage());
 
